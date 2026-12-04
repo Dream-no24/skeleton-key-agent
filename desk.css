@@ -18,3 +18,5 @@ footer{margin-top:40px;color:#59636e;font-size:13px}
 .warn{background:#fff8c5;border-radius:6px;padding:8px 12px;font-size:14px}.routes li{margin:4px 0}h3{font-size:1.05rem;margin-top:1.4em}[hidden]{display:none!important}
 @media(max-width:700px){.two{grid-template-columns:1fr}}
 main button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid #3f3a8a;background:#3f3a8a;color:#fff;cursor:pointer;margin:2px 4px 2px 0}#agent-app button{margin:0}
+
+.scope{background:#eef;border-radius:6px;padding:8px 12px;font-size:14px;margin:8px 0}.verify{margin:8px 0;font-size:14px}.verify summary{cursor:pointer;color:#3f3a8a;font-weight:600}

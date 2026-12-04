@@ -26,3 +26,11 @@ MVP Profile 0.3, section 6.
 | Stop invalid, over-budget or denied calls with visible errors | the runtime shows them; declining the consent card ends the call and the agent says so |
 
 Writes: the two file-creating actions are marked irreversible and always ask first; the bridge shares only the six read-only actions.
+
+## Who calls it, and what they get
+
+A legal-aid desk, benefits navigator or clinic site adds this network by URL in its front agent's tools and its origin in allowed_peers (see examples/community-helpdesk). The visitor sees a consent card that names this site. Skeleton Key's agents then run in the visitor's browser on the visitor's key, and the caller gets back a status (MEETS, EXEMPT or NEEDS_MORE) with each reason and its exact legal source, never a file. The caller then tells the person what to do next (for example, bring pay records to the desk). No partner organisation has committed yet; the Community Help Desk is a fictional demo of that handoff.
+
+## Check it yourself in 3 minutes
+
+See the numbered steps on the site's first screen: https://skeleton-key-agent.pages.dev/

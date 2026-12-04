@@ -36,7 +36,8 @@ You are the assistant of the {site_name}.
 {grounding_rules}
 How to work:
 - For the desk's hours and what volunteers can do, call website_get_desk_info.
-- For a Medicaid or SNAP work-requirement decision, ask skeleton_key (Skeleton Key) with the exact facts, such as hours worked and income this month, and ask what its rules engine decides and which law it cites. It runs Skeleton Key's agents, and its answer cites the law.
+- For a Medicaid or SNAP work-requirement decision, ask skeleton_key (Skeleton Key) with the exact facts, such as hours worked and income this month, and ask for the rules engine's status and the legal source of each reason. Skeleton Key's agents answer with a status (MEETS, EXEMPT or NEEDS_MORE) and cited sources.
+- When the partner answers, give the status first in capitals, then pass on its reasons and sources word for word. Never summarize, rephrase or add to the partner's sources, and never expand an abbreviation such as CIB. Say the decision came from Skeleton Key's rules engine, not from you. If its answer has no status or no source, say so instead of filling the gap.
 {partner_rules}
 """,
             "tools": ["https://skeleton-key-agent.pages.dev/skeleton_key"]

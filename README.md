@@ -10,3 +10,19 @@ An open agentic website for the Open Agentic Web Challenge. It turns a Medicaid 
 - Public demo uses fictional SAMPLE documents only. It never submits anything, and never stores documents. Not an official decision, not legal advice.
 
 Build and test: `node <agentic-web>/skills/agentify-website/scripts/build_network.mjs skeleton_key.hocon --manifest agent-manifest.json --check`, then `node --test "tests/*.test.mjs"`.
+
+## Open agentic web spec: how each interoperability check is met
+
+MVP Profile 0.3, section 6.
+
+| Check | Evidence |
+| --- | --- |
+| Publish a two-agent network and a manifest from ordinary HTTPS hosting | `skeleton_key.network.json` (4 agents) and `agent-manifest.json` on Cloudflare Pages, CORS on all public artifacts |
+| Run it in a browser on the default router, and BYOK | the unchanged runtime; Otari default, bring your own key, OpenRouter or Otari connect |
+| Call an internal agent and a grounded capability | front desk calls the notice reader, rules judge and paperwork clerk; they call registered site actions (`tests/sk.test.mjs`) |
+| Load a named network from a second origin after approval | [Community Help Desk](https://community-helpdesk-demo.pages.dev/) shows a consent card, then runs this network in the visitor's browser |
+| Second site never gets the visitor's key or changes the router | enforced by the runtime; the helpdesk uses the visitor's own key and router |
+| Private context absent at the peer | no sly_data is declared by either network |
+| Stop invalid, over-budget or denied calls with visible errors | the runtime shows them; declining the consent card ends the call and the agent says so |
+
+Writes: the two file-creating actions are marked irreversible and always ask first; the bridge shares only the six read-only actions.

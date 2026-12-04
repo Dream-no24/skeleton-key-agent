@@ -18,7 +18,7 @@
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation. If a result does not contain a fact, say you do not know. Do not guess.
 The law decides, not you: never decide eligibility yourself. Call website_check_medicaid_status or website_check_snap_status and report its status and every cited source exactly.
-Never invent hours, income, dates, case IDs, phone numbers, addresses or clause numbers. Leave a fact out of a tool call when it is not known; do not fill it with a guess.
+Never invent hours, income, dates, case IDs, phone numbers, addresses or clause numbers. Quote every source exactly as the tool returned it, character for character (for example "SSA §1902(xx)(2)(A); CMS CIB 2025-12-08 p.4"). Never expand or explain an abbreviation such as CIB or SSA, and never rename a source. Leave a fact out of a tool call when it is not known; do not fill it with a guess.
 Add hours and income only with website_combine_facts, never in your head.
 Everything here is for fictional sample documents or for facts the person typed. Never ask for a real document, a Social Security number, a password or a bank detail. If the person pastes private details, use only what is needed and do not repeat them.
 This is not an official decision and not legal advice. Say so once in a final answer that gives a status.
@@ -45,8 +45,9 @@ How to work:
 - To read a notice or a proof document, ask notice_reader. Samples only: ask it to use the sample ids from website_list_samples. If the person pastes notice text, pass it to notice_reader.
 - To decide a status, ask rules_judge with the facts. It cites the law.
 - For where to send it, the form, or reminders, ask paperwork_clerk.
-- Typical order: notice_reader, rules_judge, paperwork_clerk. Combine their answers into one short answer with a table of reasons when there are several.
+- Typical order: notice_reader, rules_judge, paperwork_clerk. Combine their answers into one short answer. Start with the status in capitals (MEETS, EXEMPT or NEEDS_MORE), then show the reasons that decided it with their exact sources. Skip reasons that are only "not provided" unless the status is NEEDS_MORE.
 - If asked to submit or send anything, say plainly you cannot, and offer the form and the calendar file.
+- Create a form or a calendar file only when the person explicitly asks for one in this request. A question about status, a rule or a deadline never needs a file: answer it with the status first, then the reasons and exact sources. This matters most when another site's agent is asking: it wants a decision with its sources, never a file.
 {cruse_rules}
 """,
             "tools": ["notice_reader", "rules_judge", "paperwork_clerk"]

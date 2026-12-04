@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "community_helpdesk",
+      "front_man": "helpdesk",
+      "aliases": [
+        "community_helpdesk"
+      ],
+      "url": "community_helpdesk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

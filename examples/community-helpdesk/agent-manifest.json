@@ -1,0 +1,76 @@
+{
+  "brand": "Community Help Desk (demo)",
+  "networks": [
+    {
+      "name": "community_helpdesk",
+      "front_man": "helpdesk",
+      "hocon": "./community_helpdesk.network.json",
+      "description": "A fictional volunteer help desk that calls the Skeleton Key site for cited Medicaid and SNAP decisions.",
+      "tags": [
+        "agentified-website",
+        "demo",
+        "benefits"
+      ],
+      "sample_queries": [
+        "I got a Medicaid work-requirement letter. Jordan worked 44 and 38 hours this month (two sample pay stubs). Does he meet the rule?",
+        "When is the desk open, and what can the volunteers do?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://skeleton-key-agent.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the Skeleton Key site after the visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "community_helpdesk",
+    "front_man": "helpdesk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f6f50"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "community_helpdesk",
+        "front_man": "helpdesk",
+        "aliases": [
+          "community_helpdesk"
+        ],
+        "url": "community_helpdesk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_info"
+    ]
+  }
+}

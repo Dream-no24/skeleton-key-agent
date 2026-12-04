@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Help Desk (demo): one agentic site calling another</title>
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="desk.css"><script type="module" src="site.js"></script></head>
+<body>
+<header class="hero"><p class="eyebrow">Open Agentic Web · neighbor demo</p><h1>Marrow Point Community Help Desk</h1>
+<p class="lead">A fictional volunteer desk. When someone brings a Medicaid or SNAP work-requirement letter, its agent asks the <a href="https://skeleton-key-agent.pages.dev/">Skeleton Key</a> site's agents, but only after you agree on a card that names the site. Skeleton Key's agents then run in your browser, on your key, and the rules engine answers with the cited law.</p>
+<p class="warn">Fictional demo. Use sample facts only, never real personal documents.</p></header>
+<main><section id="assistant" class="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">Ask the help desk</h2>
+<p class="assistant-note">Your messages go to the LLM provider you choose below. This site pays for no model calls.</p>
+<p id="assistant-status" role="status">Connecting the assistant…</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section></main>
+<footer><p>Source: <a href="https://github.com/Dream-no24/skeleton-key-agent/tree/main/examples/community-helpdesk">skeleton-key-agent/examples/community-helpdesk</a>.</p></footer></body></html>

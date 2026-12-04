@@ -1,15 +1,12 @@
 {
     "metadata": {
         "description": "A volunteer help desk. For Medicaid or SNAP work-requirement letters it asks the Skeleton Key site's agents, after you agree, and runs them in your browser.",
-        "sample_queries": [
-            "I got a Medicaid work-requirement letter. Jordan worked 44 and 38 hours this month (two sample pay stubs). Does he meet the rule?",
-            "When is the desk open, and what can the volunteers do?"
-        ]
+        "sample_queries": ["Jordan worked 82 hours this month and has used no countable SNAP months. Does he meet the Medicaid 80-hour rule, and where does he stand on SNAP?","When is the desk open, and what can the volunteers do?"]
     },
     "llm_config": { "model_name": "openai/gpt-oss-120b" },
     "max_steps": 14,
     "cruse": { "version": 1 },
-    "link_labels": { "https://skeleton-key-agent.pages.dev/skeleton_key": "Skeleton Key" },
+    "link_labels": { "https://skeleton-key-medicaid.pages.dev/skeleton_key_medicaid": "Skeleton Key Medicaid", "https://skeleton-key-snap.pages.dev/skeleton_key_snap": "Skeleton Key SNAP" },
     "commondefs": {
         "replacement_strings": {
             "site_name": "Marrow Point Community Help Desk (fictional demo)",
@@ -36,11 +33,11 @@ You are the assistant of the {site_name}.
 {grounding_rules}
 How to work:
 - For the desk's hours and what volunteers can do, call website_get_desk_info.
-- For a Medicaid or SNAP work-requirement decision, ask skeleton_key (Skeleton Key) with the exact facts, such as hours worked and income this month, and ask for the rules engine's status and the legal source of each reason. Skeleton Key's agents answer with a status (MEETS, EXEMPT or NEEDS_MORE) and cited sources.
-- When the partner answers, give the status first in capitals, then pass on its reasons and sources word for word. Never summarize, rephrase or add to the partner's sources, and never expand an abbreviation such as CIB. Say the decision came from Skeleton Key's rules engine, not from you. If its answer has no status or no source, say so instead of filling the gap.
+- A person often has both Medicaid and SNAP. For a work-requirement question, ask skeleton_key_medicaid (Medicaid 80-hour rule) and skeleton_key_snap (SNAP time limit), one call each. Send BOTH the same facts: hours worked this month (82) and how many countable SNAP months were already used (0), written out in each request. Ask each for its status and the legal source of each reason.
+- Then answer in two lines, Medicaid first, then SNAP. Give each status first in capitals, then its reasons and sources word for word, and for SNAP the countable months left out of 3. Never summarize, rephrase or add to a partner's sources, and never expand an abbreviation such as CIB. Say the decisions came from the two Skeleton Key rules engines, not from you. If an answer has no status or no source, say so instead of filling the gap.
 {partner_rules}
 """,
-            "tools": ["https://skeleton-key-agent.pages.dev/skeleton_key"]
+            "tools": ["https://skeleton-key-medicaid.pages.dev/skeleton_key_medicaid", "https://skeleton-key-snap.pages.dev/skeleton_key_snap"]
         }
     ]
 }

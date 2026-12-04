@@ -114,13 +114,15 @@ export class SkCore {
     const facts = SkCore.cleanFacts(args.facts);
     const d = SkCore.engine.evaluateSnap(facts);
     const out = { rule_pack: "SNAP able-bodied adults time limit (FNA 6(o))", decided_by: "rules engine, not a model", ...SkCore.shape(d) };
-    if (args.months) {
+    if (args.months || args.endMonth) {
       const entries = {};
-      for (const m of args.months) {
+      for (const m of args.months || []) {
         entries[m.month] = m.entry;
       }
-      out.time_limit = SkCore.engine.summarizeSnapMonths(entries, args.endMonth || args.months[args.months.length - 1].month);
+      const end = args.endMonth || args.months[args.months.length - 1].month;
+      out.time_limit = SkCore.engine.summarizeSnapMonths(entries, end);
       delete out.time_limit.window;
+      out.time_limit_note = "Countable months used in the 36 months ending " + end + ", from the months given. Months not given count as none; if the person did not list their past months, say the number is only as good as that list.";
     }
     return out;
   }

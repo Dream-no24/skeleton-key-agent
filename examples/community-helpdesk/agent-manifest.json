@@ -12,7 +12,7 @@
         "benefits"
       ],
       "sample_queries": [
-        "I got a Medicaid work-requirement letter. Jordan worked 44 and 38 hours this month (two sample pay stubs). Does he meet the rule?",
+        "Jordan worked 82 hours this month and has used no countable SNAP months. Does he meet the Medicaid 80-hour rule, and where does he stand on SNAP?",
         "When is the desk open, and what can the volunteers do?"
       ]
     }
@@ -23,12 +23,13 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://skeleton-key-agent.pages.dev"
+    "https://skeleton-key-medicaid.pages.dev",
+    "https://skeleton-key-snap.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls the Skeleton Key site after the visitor agrees on a consent card."
+    "note": "Calls the two Skeleton Key specialist sites after the visitor agrees on a consent card for each."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

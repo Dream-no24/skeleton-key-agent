@@ -1,6 +1,6 @@
 /** Boots the browser runtime in the assistant section. Help Desk has only read actions, so no confirmation dialogs. */
 export class AssistantMount {
-  static GREETING = "I can tell you the desk hours, and for Medicaid or SNAP work-requirement letters I can ask the Skeleton Key site, after you agree.";
+  static GREETING = "I can tell you the desk hours, and for Medicaid or SNAP work-requirement questions I can ask two Skeleton Key sites, after you agree.";
 
   static async start() {
     const status = document.querySelector("#assistant-status");

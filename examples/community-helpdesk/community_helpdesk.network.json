@@ -15,7 +15,7 @@
   },
   "link_labels": {
     "https://skeleton-key-medicaid.pages.dev/skeleton_key_medicaid": "Skeleton Key Medicaid",
-    "https://skeleton-key-snap.pages.dev/skeleton_key_snap": "Skeleton Key SNAP"
+    "https://skeleton-key-snap-agent.pages.dev/skeleton_key_snap": "Skeleton Key SNAP"
   },
   "commondefs": {
     "replacement_strings": {
@@ -45,7 +45,7 @@
       "instructions": "\nYou are the assistant of the {site_name}.\n{grounding_rules}\nHow to work:\n- For the desk's hours and what volunteers can do, call website_get_desk_info.\n- A person often has both Medicaid and SNAP. For a work-requirement question, ask skeleton_key_medicaid (Medicaid 80-hour rule) and skeleton_key_snap (SNAP time limit), one call each. Send BOTH the same facts: hours worked this month (82) and how many countable SNAP months were already used (0), written out in each request. Ask each for its status and the legal source of each reason.\n- Then answer in two lines, Medicaid first, then SNAP. Give each status first in capitals, then its reasons and sources word for word, and for SNAP the countable months left out of 3. Never summarize, rephrase or add to a partner's sources, and never expand an abbreviation such as CIB. Say the decisions came from the two Skeleton Key rules engines, not from you. If an answer has no status or no source, say so instead of filling the gap.\n{partner_rules}\n",
       "tools": [
         "https://skeleton-key-medicaid.pages.dev/skeleton_key_medicaid",
-        "https://skeleton-key-snap.pages.dev/skeleton_key_snap"
+        "https://skeleton-key-snap-agent.pages.dev/skeleton_key_snap"
       ]
     }
   ]

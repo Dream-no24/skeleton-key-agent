@@ -6,7 +6,7 @@
     "llm_config": { "model_name": "openai/gpt-oss-120b" },
     "max_steps": 14,
     "cruse": { "version": 1 },
-    "link_labels": { "https://skeleton-key-medicaid.pages.dev/skeleton_key_medicaid": "Skeleton Key Medicaid", "https://skeleton-key-snap.pages.dev/skeleton_key_snap": "Skeleton Key SNAP" },
+    "link_labels": { "https://skeleton-key-medicaid.pages.dev/skeleton_key_medicaid": "Skeleton Key Medicaid", "https://skeleton-key-snap-agent.pages.dev/skeleton_key_snap": "Skeleton Key SNAP" },
     "commondefs": {
         "replacement_strings": {
             "site_name": "Marrow Point Community Help Desk (fictional demo)",
@@ -37,7 +37,7 @@ How to work:
 - Then answer in two lines, Medicaid first, then SNAP. Give each status first in capitals, then its reasons and sources word for word, and for SNAP the countable months left out of 3. Never summarize, rephrase or add to a partner's sources, and never expand an abbreviation such as CIB. Say the decisions came from the two Skeleton Key rules engines, not from you. If an answer has no status or no source, say so instead of filling the gap.
 {partner_rules}
 """,
-            "tools": ["https://skeleton-key-medicaid.pages.dev/skeleton_key_medicaid", "https://skeleton-key-snap.pages.dev/skeleton_key_snap"]
+            "tools": ["https://skeleton-key-medicaid.pages.dev/skeleton_key_medicaid", "https://skeleton-key-snap-agent.pages.dev/skeleton_key_snap"]
         }
     ]
 }

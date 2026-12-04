@@ -24,7 +24,7 @@
   },
   "allowed_peers": [
     "https://skeleton-key-medicaid.pages.dev",
-    "https://skeleton-key-snap.pages.dev"
+    "https://skeleton-key-snap-agent.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",

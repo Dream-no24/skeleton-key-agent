@@ -1,5 +1,8 @@
 # Skeleton Key, the open agentic website
 
+![Skeleton Key Agent Web App](./preview.jpg)
+
+
 Live: https://skeleton-key-agent.pages.dev/
 
 An open agentic website for the Open Agentic Web Challenge. It turns a Medicaid or SNAP work-requirement notice into a cited decision, the right form and calendar reminders. The law is code with tests; the model only reads and explains.
